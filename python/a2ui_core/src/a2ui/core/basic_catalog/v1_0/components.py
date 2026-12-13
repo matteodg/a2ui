@@ -481,8 +481,10 @@ class SliderComponent(ComponentCommon, Checkable):
     steps: Annotated[int, Field(ge=1)] | None = Field(
         default=None,
         description=(
-            "The number of discrete divisions in the slider range. If specified, the"
-            " slider will snap to discrete values."
+            "The number of equal intervals between min and max, not the number of"
+            " positions. If specified, the slider snaps to min + k * (max - min) /"
+            " steps, for k from 0 to steps. For example, min 1, max 9 and steps 8"
+            " give the whole numbers 1 to 9."
         ),
     )
     weight: Weight | None = Field(default=None)

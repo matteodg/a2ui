@@ -66,7 +66,7 @@ Use these exact positional signatures to instantiate components. Do not output p
   - min: The minimum value of the slider.
   - max: The maximum value of the slider.
   - value: The current value of the slider.
-  - steps: The number of discrete divisions in the slider range. If specified, the slider will snap to discrete values.
+  - steps: The number of equal intervals between min and max, not the number of positions. If specified, the slider snaps to min + k * (max - min) / steps, for k from 0 to steps. For example, min 1, max 9 and steps 8 give the whole numbers 1 to 9.
 • Tabs(tabs (static), weight? (static))
   - tabs: An array of objects, where each object defines a tab with a title and a child component.
     List of maps keys:

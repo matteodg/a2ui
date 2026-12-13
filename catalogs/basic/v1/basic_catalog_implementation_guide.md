@@ -188,6 +188,7 @@ A control for selecting a numeric value within a range.
 
 **Rendering Guidelines:** Render using the platform's native slider or seek bar component. Optionally display the current numeric value next to the slider track.
 **Behavior & State:** Set `min` and `max` limits. Perform two-way binding, updating the numeric `value` path as the user drags the slider. Note that the value is a `number` rather than an integer, allowing for decimal ranges (e.g., 0.0 to 1.0).
+**Steps:** `steps` is the number of equal intervals between `min` and `max`, not the number of positions. When `steps` is set, snap the value to `min + k * (max - min) / steps`, where `k` is a whole number from 0 to `steps`. For example, `min` 1, `max` 9 and `steps` 8 give the whole numbers 1 to 9. With `steps` 9, each interval is 8/9 and the second position is about 1.89.
 
 ### DateTimeInput
 
